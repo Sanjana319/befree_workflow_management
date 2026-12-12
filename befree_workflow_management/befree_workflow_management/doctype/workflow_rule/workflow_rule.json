@@ -1,0 +1,270 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-11-27 08:09:10.970773",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rule_name",
+  "form",
+  "column_break_form",
+  "enabled",
+  "naming_series",
+  "section_applies_to",
+  "departments",
+  "column_break_div",
+  "divisions",
+  "column_break_brch",
+  "branches",
+  "section_break_employees",
+  "employees",
+  "section_conditions",
+  "conditions_html",
+  "conditions",
+  "condition_logic",
+  "section_steps",
+  "workflow_approval_step",
+  "allow_forwarding",
+  "forward_to",
+  "section_notifications",
+  "notify_enabled",
+  "section_email_templates",
+  "notify_template_turn",
+  "column_break_tpl1",
+  "notify_template_approved",
+  "column_break_tpl2",
+  "notify_template_rejected",
+  "section_preview",
+  "approval_preview"
+ ],
+ "fields": [
+  {
+   "fieldname": "rule_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Rule Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "form",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Form",
+   "options": "DocType",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "description": "The form this rule is for, e.g. Travel Request."
+  },
+  {
+   "fieldtype": "Column Break",
+   "fieldname": "column_break_form"
+  },
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "description": "Only enabled rules are used.",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Applies To",
+   "description": "Leave all empty to apply to everyone. Filled boxes must all match the employee.",
+   "fieldname": "section_applies_to"
+  },
+  {
+   "fieldname": "departments",
+   "fieldtype": "Table MultiSelect",
+   "label": "Departments",
+   "options": "Workflow Department"
+  },
+  {
+   "fieldtype": "Column Break",
+   "fieldname": "column_break_div"
+  },
+  {
+   "fieldname": "divisions",
+   "fieldtype": "Table MultiSelect",
+   "label": "Divisions",
+   "options": "Workflow Division"
+  },
+  {
+   "fieldtype": "Column Break",
+   "fieldname": "column_break_brch"
+  },
+  {
+   "fieldname": "branches",
+   "fieldtype": "Table MultiSelect",
+   "label": "Branches",
+   "options": "Workflow Branch"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Approval Steps",
+   "fieldname": "section_steps"
+  },
+  {
+   "fieldname": "workflow_approval_step",
+   "fieldtype": "Table",
+   "label": "Approval Steps",
+   "options": "Workflow Approval Step"
+  },
+  {
+   "fieldname": "section_break_employees",
+   "fieldtype": "Section Break",
+   "label": "Specific Employees",
+   "description": "Optional. Employees listed here always get this rule, over any department rule."
+  },
+  {
+   "fieldname": "employees",
+   "fieldtype": "Table MultiSelect",
+   "label": "Employees",
+   "options": "Workflow Employee",
+   "description": "Employee-specific rule: applies only when one of these employees raises the request, and always wins over department, division and branch rules."
+  },
+  {
+   "fieldname": "section_preview",
+   "fieldtype": "Section Break",
+   "label": "Approval Preview",
+   "description": "Pick an employee covered by this rule to see who would approve their request. Uses the rule as it is on screen, saved or not."
+  },
+  {
+   "fieldname": "approval_preview",
+   "fieldtype": "HTML",
+   "label": "Approval Preview"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "WFR-.#####",
+   "default": "WFR-.#####",
+   "reqd": 1,
+   "set_only_once": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "section_conditions",
+   "fieldtype": "Section Break",
+   "label": "Conditions",
+   "description": "Optional. The rule applies only when these conditions match: on the form's own fields or on the employee's Employee master (all, any, or a pattern like 1 AND (2 OR 3)). Checked when it is sent for approval."
+  },
+  {
+   "fieldname": "conditions_html",
+   "fieldtype": "HTML",
+   "label": "Conditions"
+  },
+  {
+   "fieldname": "conditions",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "label": "Conditions (JSON)",
+   "hidden": 1
+  },
+  {
+   "fieldname": "condition_logic",
+   "fieldtype": "Data",
+   "label": "Condition Logic",
+   "description": "Set from the Conditions dialog.",
+   "hidden": 1
+  },
+  {
+   "fieldname": "section_notifications",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "section_email_templates",
+   "fieldtype": "Section Break",
+   "label": "Email templates (optional)",
+   "collapsible": 1,
+   "description": "Pick an Email Template to use your own email text. Leave empty for the automatic email. In a template you can use {{ requester }}, {{ approver }}, {{ next }}, {{ remarks }}, {{ form }}, {{ document }}, {{ link }}, {{ recipient }} and any field of the document as {{ doc.fieldname }}."
+  },
+  {
+   "fieldname": "notify_template_turn",
+   "fieldtype": "Link",
+   "options": "Email Template",
+   "label": "Waiting for approval email"
+  },
+  {
+   "fieldname": "column_break_tpl1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notify_template_approved",
+   "fieldtype": "Link",
+   "options": "Email Template",
+   "label": "Approved email"
+  },
+  {
+   "fieldname": "column_break_tpl2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notify_template_rejected",
+   "fieldtype": "Link",
+   "options": "Email Template",
+   "label": "Rejected email"
+  },
+  {
+   "fieldname": "notify_enabled",
+   "fieldtype": "Check",
+   "label": "Tell the employee when it's approved or rejected",
+   "default": "1",
+   "description": "By system notification and email. Approvers and view only people are set in the Notify column of each step."
+  },
+  {
+   "fieldname": "allow_forwarding",
+   "fieldtype": "Check",
+   "label": "Allow forwarding",
+   "default": "1",
+   "description": "Approvers can forward their step once (to whom: see Forward To). HR can always forward to anyone."
+  },
+  {
+   "fieldname": "forward_to",
+   "fieldtype": "Select",
+   "label": "Forward To",
+   "options": "Same department\nHigher level\nSame department or higher level",
+   "default": "Same department",
+   "depends_on": "eval:doc.allow_forwarding",
+   "description": "Who an approver can forward to. Higher level: their manager, their manager's manager and so on up the reporting line."
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-11 03:56:34.407260",
+ "modified_by": "Administrator",
+ "module": "Befree Workflow Management",
+ "name": "Workflow Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "rule_name",
+ "show_title_field_in_link": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "search_fields": "rule_name,form"
+}

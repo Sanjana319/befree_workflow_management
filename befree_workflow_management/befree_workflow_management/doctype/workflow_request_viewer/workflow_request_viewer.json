@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-04 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_who",
+  "employee",
+  "employee_name",
+  "user",
+  "column_break_when",
+  "source",
+  "visible_from",
+  "after_step",
+  "shared",
+  "notify"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "read_only": 1,
+   "ignore_user_permissions": 1,
+   "columns": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "read_only": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "User",
+   "options": "User",
+   "read_only": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "From Rule Row",
+   "read_only": 1,
+   "description": "The rule role that added this viewer.",
+   "columns": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "shared",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Can See Now",
+   "read_only": 1,
+   "description": "Ticked when the document was shared read-only with this user. Unticked if they could already read it or have no login.",
+   "columns": 1
+  },
+  {
+   "fieldname": "visible_from",
+   "fieldtype": "Data",
+   "label": "Can See From",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "after_step",
+   "fieldtype": "Int",
+   "label": "After Step",
+   "read_only": 1,
+   "description": "For 'At this point': access is given once the request has moved past this step."
+  },
+  {
+   "fieldname": "notify",
+   "fieldtype": "Data",
+   "label": "Notified By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_who",
+   "fieldtype": "Section Break",
+   "label": "Who"
+  },
+  {
+   "fieldname": "column_break_when",
+   "fieldtype": "Column Break",
+   "label": "When"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-07 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Befree Workflow Management",
+ "name": "Workflow Request Viewer",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

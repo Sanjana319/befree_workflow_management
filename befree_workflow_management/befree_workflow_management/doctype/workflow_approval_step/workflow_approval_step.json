@@ -1,0 +1,171 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-11-27 08:42:16.363054",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_who",
+  "approver_type",
+  "approver_role",
+  "approver_employee",
+  "levels",
+  "assign_to",
+  "column_break_access",
+  "access",
+  "visible_from",
+  "notify",
+  "email_team",
+  "section_edit",
+  "can_edit",
+  "column_break_edit",
+  "editable_fields",
+  "pick_editable_fields"
+ ],
+ "fields": [
+  {
+   "fieldname": "approver_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Role\nUser",
+   "columns": 1
+  },
+  {
+   "fieldname": "approver_role",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Role",
+   "options": "Workflow Role",
+   "read_only_depends_on": "eval:doc.approver_type==\"User\"",
+   "columns": 2
+  },
+  {
+   "fieldname": "approver_employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "read_only_depends_on": "eval:doc.approver_type==\"Role\"",
+   "columns": 2
+  },
+  {
+   "fieldname": "levels",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Levels",
+   "default": "1",
+   "columns": 1,
+   "read_only_depends_on": "eval:!(doc.approver_type==\"Role\" && doc.approver_role==\"Reporting Manager\")",
+   "description": "1 = the manager, 2 = also the manager's manager (up to 3)."
+  },
+  {
+   "default": "Approve",
+   "fieldname": "access",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "columns": 1,
+   "label": "Access",
+   "options": "Approve\nView only",
+   "description": "Approve = this person must approve. View only = they can only see it."
+  },
+  {
+   "fieldname": "assign_to",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "columns": 2,
+   "label": "Assign To",
+   "options": "\nDepartment\nDivision\nLocation\nWhole Team\nTeam Manager",
+   "read_only_depends_on": "eval:doc.approver_type!=\"Role\" || [\"Reporting Manager\",\"BU Head\",\"Division Head\"].includes(doc.approver_role)",
+   "description": "For team roles: pick the member by the employee's Department, Division or Location, let any member of the team approve (Whole Team), or send it to the Team Manager."
+  },
+  {
+   "fieldname": "visible_from",
+   "fieldtype": "Select",
+   "label": "Can See From",
+   "options": "\nWhen created\nWhen sent\nAt this point\nWhen approved",
+   "in_list_view": 1,
+   "columns": 2,
+   "depends_on": "eval:doc.access === 'View only'",
+   "read_only_depends_on": "eval:doc.access !== 'View only'",
+   "description": "When the view-only people start seeing the form."
+  },
+  {
+   "fieldname": "notify",
+   "fieldtype": "Select",
+   "label": "Notify",
+   "options": "System + Email\nSystem\nEmail\nDon't notify",
+   "default": "System + Email",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "System = notification inside the ERP. Approvers are told when it's their turn; view only people when they can see it."
+  },
+  {
+   "fieldname": "section_who",
+   "fieldtype": "Section Break",
+   "label": "Who"
+  },
+  {
+   "fieldname": "column_break_access",
+   "fieldtype": "Column Break",
+   "label": "What they do"
+  },
+  {
+   "fieldname": "section_edit",
+   "fieldtype": "Section Break",
+   "label": "Editing",
+   "depends_on": "eval:doc.access !== 'View only'"
+  },
+  {
+   "fieldname": "can_edit",
+   "fieldtype": "Check",
+   "default": "0",
+   "label": "Can edit before approving",
+   "depends_on": "eval:doc.access !== 'View only'",
+   "description": "While it is their turn, this approver can change the form and save it before approving. Every change is recorded on the form and the employee is told."
+  },
+  {
+   "fieldname": "column_break_edit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "editable_fields",
+   "fieldtype": "Small Text",
+   "label": "Editable fields",
+   "read_only": 1,
+   "depends_on": "eval:doc.can_edit && doc.access !== 'View only'",
+   "description": "Blank = every field. Use Pick Fields to limit what this approver can change."
+  },
+  {
+   "fieldname": "pick_editable_fields",
+   "fieldtype": "Button",
+   "label": "Pick Fields",
+   "depends_on": "eval:doc.can_edit && doc.access !== 'View only'"
+  },
+  {
+   "fieldname": "email_team",
+   "fieldtype": "Check",
+   "default": "0",
+   "label": "Also email the team mailbox",
+   "depends_on": "eval:doc.approver_type==='Role' && doc.access !== 'View only' && !['Reporting Manager','BU Head','Division Head'].includes(doc.approver_role)",
+   "description": "When it is this step's turn, the team's Team Email gets the approval email too."
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 03:23:43.605004",
+ "modified_by": "Administrator",
+ "module": "Befree Workflow Management",
+ "name": "Workflow Approval Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

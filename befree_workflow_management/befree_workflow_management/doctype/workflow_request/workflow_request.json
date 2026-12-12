@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-11-30 15:53:14.429388",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_request",
+  "reference_doctype",
+  "reference_name",
+  "column_break_rgxb",
+  "status",
+  "workflow_rule",
+  "section_break_sjzt",
+  "steps",
+  "section_break_viewers",
+  "viewers"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Form",
+   "options": "DocType",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Document",
+   "options": "reference_doctype",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "workflow_rule",
+   "fieldtype": "Link",
+   "label": "Rule Used",
+   "options": "Workflow Rule",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nPending\nApproved\nRejected",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "Approval Steps",
+   "options": "Workflow Request Step"
+  },
+  {
+   "fieldname": "column_break_rgxb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_sjzt",
+   "fieldtype": "Section Break",
+   "label": "Approval Steps"
+  },
+  {
+   "fieldname": "section_break_viewers",
+   "fieldtype": "Section Break",
+   "label": "Can See (view only)"
+  },
+  {
+   "fieldname": "viewers",
+   "fieldtype": "Table",
+   "label": "View Only People",
+   "options": "Workflow Request Viewer",
+   "read_only": 1,
+   "description": "View-only people from the rule. Shared = the document was shared read-only with them."
+  },
+  {
+   "fieldname": "section_request",
+   "fieldtype": "Section Break",
+   "label": "Request"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-07 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Befree Workflow Management",
+ "name": "Workflow Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "search_fields": "reference_doctype,reference_name,status"
+}

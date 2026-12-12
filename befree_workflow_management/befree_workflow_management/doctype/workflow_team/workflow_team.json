@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "field:team_name",
+ "creation": "2026-12-03 17:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_team",
+  "team_name",
+  "workflow_role",
+  "team_email",
+  "column_break_role",
+  "team_manager",
+  "department",
+  "section_break_members",
+  "members"
+ ],
+ "fields": [
+  {
+   "fieldname": "team_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Team Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_role",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "workflow_role",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Role",
+   "options": "Workflow Role",
+   "reqd": 1,
+   "unique": 1,
+   "description": "Approval steps with this role are sent to this team.",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_break_members",
+   "fieldtype": "Section Break",
+   "label": "Members",
+   "description": "Who covers which Department, Division or Branch. A member with all three empty covers everyone and is used by steps with Assign To = Whole Team."
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Table",
+   "label": "Members",
+   "options": "Workflow Team Member",
+   "reqd": 1,
+   "description": "Rule steps pick members by the employee's Department, Division or Branch (per the step's Assign To), or any member for Assign To = Whole Team."
+  },
+  {
+   "fieldname": "team_manager",
+   "fieldtype": "Link",
+   "label": "Team Manager",
+   "options": "Employee",
+   "ignore_user_permissions": 1,
+   "description": "Gets steps set to 'Team Manager', and can assign them to a member.",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_team",
+   "fieldtype": "Section Break",
+   "label": "Team"
+  },
+  {
+   "fieldname": "team_email",
+   "fieldtype": "Data",
+   "options": "Email",
+   "label": "Team Email",
+   "description": "The team's shared mailbox. Rule steps with 'Also email the team mailbox' send the approval email here too."
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "options": "Department",
+   "label": "Department",
+   "description": "Pick the team's department to add all its active employees (and those of its sub-departments) as members. Use Add Department Employees to bring in new joiners later."
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-11 03:23:43.605004",
+ "modified_by": "Administrator",
+ "module": "Befree Workflow Management",
+ "name": "Workflow Team",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "team_name",
+ "sort_order": "ASC",
+ "states": [],
+ "search_fields": "workflow_role,team_manager"
+}

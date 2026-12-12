@@ -1,0 +1,173 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-11-30 15:56:37.789409",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_step",
+  "step_no",
+  "approver",
+  "approver_name",
+  "column_break_result",
+  "status",
+  "action_date",
+  "remarks",
+  "section_more",
+  "assignable_team",
+  "assigned_by",
+  "forwarded_by",
+  "column_break_more",
+  "notify",
+  "can_edit",
+  "editable_fields",
+  "edit_shared",
+  "team_email"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Step",
+   "read_only": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "approver",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Approver",
+   "options": "Employee",
+   "reqd": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "\nWaiting\nPending\nAssigned\nForwarded\nApproved\nRejected\nSkipped",
+   "reqd": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "action_date",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Action Date",
+   "columns": 2
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks",
+   "columns": 2,
+   "in_list_view": 1
+  },
+  {
+   "fetch_from": "approver.employee_name",
+   "fieldname": "approver_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "read_only": 1,
+   "columns": 2,
+   "in_list_view": 1
+  },
+  {
+   "fieldtype": "Link",
+   "label": "Can Assign To Team",
+   "options": "Workflow Team",
+   "fieldname": "assignable_team",
+   "read_only": 1
+  },
+  {
+   "fieldtype": "Link",
+   "label": "Assigned By",
+   "options": "Employee",
+   "ignore_user_permissions": 1,
+   "fieldname": "assigned_by",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notify",
+   "fieldtype": "Data",
+   "label": "Notified By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_step",
+   "fieldtype": "Section Break",
+   "label": "Step"
+  },
+  {
+   "fieldname": "column_break_result",
+   "fieldtype": "Column Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "section_more",
+   "fieldtype": "Section Break",
+   "label": "More",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "column_break_more",
+   "fieldtype": "Column Break",
+   "label": null
+  },
+  {
+   "fieldname": "forwarded_by",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "label": "Forwarded By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "can_edit",
+   "fieldtype": "Check",
+   "default": "0",
+   "label": "Can Edit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "editable_fields",
+   "fieldtype": "Small Text",
+   "label": "Editable Fields",
+   "read_only": 1
+  },
+  {
+   "fieldname": "edit_shared",
+   "fieldtype": "Check",
+   "default": "0",
+   "label": "Edit Access Given",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "Set when this app gave the approver write access, so it can take it back."
+  },
+  {
+   "fieldname": "team_email",
+   "fieldtype": "Data",
+   "options": "Email",
+   "label": "Team Email",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 03:23:43.605004",
+ "modified_by": "Administrator",
+ "module": "Befree Workflow Management",
+ "name": "Workflow Request Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
